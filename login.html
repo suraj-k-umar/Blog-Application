@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BlogSphere</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .app-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .app-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .divider {
+            margin: 25px 0;
+            text-align: center;
+            color: #666;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e1e1e1;
+        }
+
+        .divider span {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 15px;
+            font-size: 0.9rem;
+        }
+
+        .toggle-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .auth-forms {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container {
+            transition: transform 0.5s ease;
+        }
+
+        .signup-form {
+            display: none;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container {
+            animation: slideIn 0.6s ease;
+        }
+
+        .demo-users {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .demo-users h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .demo-user {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .demo-user:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .demo-user:last-child {
+            margin-bottom: 0;
+        }
+
+        .dashboard-page {
+            display: none;
+        }
+
+        .dashboard-container {
+            background: #f8f9fa;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-card.animate {
+            animation: slideInStat 0.6s ease forwards;
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes slideInStat {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.25rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .stat-number.counting {
+            animation: countPulse 0.1s ease;
+        }
+
+        @keyframes countPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+                color: #764ba2;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.5s forwards;
+        }
+
+        .action-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .action-card:hover .action-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        /* Additional styles for new sections */
+        .create-blog-section,
+        .drafts-section,
+        .analytics-section,
+        .settings-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            color: #333;
+            margin: 0;
+        }
+
+        .blog-form-container {
+            max-width: 800px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .word-count {
+            text-align: right;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .blog-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e1e1e1;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .blog-card h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card .blog-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card .blog-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .blog-card .blog-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card .blog-actions button:hover {
+            transform: translateY(-2px);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .analytics-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e1e1e1;
+        }
+
+        .analytics-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .top-blogs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .blog-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+            transition: all 0.3s ease;
+        }
+
+        .blog-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-rank {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .blog-name {
+            flex: 1;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .blog-views {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .settings-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #e1e1e1;
+        }
+
+        .settings-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .theme-option {
+            cursor: pointer;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid #e1e1e1;
+            transition: all 0.3s ease;
+        }
+
+        .theme-option:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .theme-preview {
+            width: 60px;
+            height: 40px;
+            border-radius: 6px;
+            margin: 0 auto 0.5rem;
+        }
+
+        .light-theme {
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+        }
+
+        .dark-theme {
+            background: linear-gradient(45deg, #333, #555);
+        }
+
+        .notification-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .switch-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .switch-container:hover {
+            transform: translateX(5px);
+        }
+
+        .switch {
+            position: relative;
+            width: 50px;
+            height: 25px;
+            background: #ccc;
+            border-radius: 25px;
+            transition: background 0.3s ease;
+        }
+
+        .switch::before {
+            content: '';
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        input[type="checkbox"]:checked+.switch {
+            background: #667eea;
+        }
+
+        input[type="checkbox"]:checked+.switch::before {
+            transform: translateX(25px);
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* Loading animation for dashboard */
+        .dashboard-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            font-size: 2rem;
+        }
+
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .analytics-grid,
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="logo">📝</div>
+            <h1 class="app-title">BlogSphere</h1>
+            <p class="app-subtitle">Your Creative Writing Platform</p>
+
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <div class="form-container" id="loginForm">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
+                            <div class="error-message" id="loginError"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            🚀 Login to Dashboard
+                        </button>
+                    </form>
+
+                    <div class="divider">
+                        <span>or</span>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" onclick="showSignup()">
+                        ✨ Create New Account
+                    </button>
+
+                    <div class="demo-users">
+                        <h4>Quick Login (Demo Users):</h4>
+                        <div class="demo-user" onclick="quickLogin('admin@blogsphere.com', 'admin123')">
+                            👑 Admin - admin@blogsphere.com
+                        </div>
+                        <div class="demo-user" onclick="quickLogin('writer@blogsphere.com', 'writer123')">
+                            ✍️ Writer - writer@blogsphere.com
+                        </div>
+                        <div class="demo-user" onclick="quickLogin('user@blogsphere.com', 'user123')">
+                            👤 User - user@blogsphere.com
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="form-container signup-form" id="signupForm">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="signupName" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📧</span>
+                                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔒</span>
+                                <input type="password" id="signupPassword" placeholder="Create a password" required>
+                            </div>
+                            <div class="error-message" id="signupError"></div>
+                            <div class="success-message" id="signupSuccess"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            🎉 Create Account
+                        </button>
+                    </form>
+
+                    <div class="divider">
+                        <span>or</span>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" onclick="showLogin()">
+                        🔙 Back to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="dashboard-loading" id="dashboardLoading" style="display: none;">
+        <div>
+            <div class="loading-spinner">⚡</div>
+            <div style="margin-top: 1rem; font-size: 1.2rem; color: #667eea;">Loading Dashboard...</div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="dashboard-page" id="dashboardPage">
+        <div class="dashboard-container">
+            <header class="header">
+                <nav class="nav">
+                    <div class="nav-logo">
+                        <span>📝</span>
+                        BlogSphere Dashboard
+                    </div>
+                    <div class="user-info">
+                        <span>👤</span>
+                        <span id="dashboardUsername">User</span>
+                        <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+                    </div>
+                </nav>
+            </header>
+
+            <div class="dashboard-content">
+                <section class="welcome-section">
+                    <h1>🎉 Welcome to Your Dashboard!</h1>
+                    <p>Start creating amazing blog posts and manage your content from here.</p>
+                </section>
+
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-number" id="totalBlogsCounter">0</div>
+                        <div class="stat-label">Total Blogs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-number" id="totalViewsCounter">0</div>
+                        <div class="stat-label">Total Views</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-number" id="totalLikesCounter">0</div>
+                        <div class="stat-label">Total Likes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌐</div>
+                        <div class="stat-number" id="publishedBlogsCounter">0</div>
+                        <div class="stat-label">Published</div>
+                    </div>
+                </section>
+
+                <section class="actions-grid">
+                    <div class="action-card" onclick="showCreateBlog()">
+                        <div class="action-icon">✨</div>
+                        <h3>Create New Blog</h3>
+                        <p>Write your next amazing post</p>
+                    </div>
+                    <div class="action-card" onclick="showDrafts()">
+                        <div class="action-icon">📝</div>
+                        <h3>View Drafts</h3>
+                        <p>Continue your work in progress</p>
+                    </div>
+                    <div class="action-card" onclick="showAnalytics()">
+                        <div class="action-icon">📊</div>
+                        <h3>Analytics</h3>
+                        <p>Track your blog performance</p>
+                    </div>
+                    <div class="action-card" onclick="showSettings()">
+                        <div class="action-icon">⚙️</div>
+                        <h3>Settings</h3>
+                        <p>Customize your experience</p>
+                    </div>
+                </section>
+
+                <!-- Create Blog Section -->
+                <section class="create-blog-section" id="createBlogSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>✍️ Create New Blog</h2>
+                        <button onclick="hideSections(); showDashboard(window.currentUser)" class="btn-secondary"
+                            style="padding: 0.5rem 1rem; border-radius: 8px; border: 2px solid #667eea; background: transparent; color: #667eea; cursor: pointer;">Cancel</button>
+                    </div>
+
+                    <div class="blog-form-container">
+                        <form id="blogForm" onsubmit="saveBlog(event)">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="blogTitle">📝 Blog Title</label>
+                                    <input type="text" id="blogTitle" placeholder="Enter an amazing title..." required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="blogCategory">🏷️ Category</label>
+                                    <select id="blogCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Technology">💻 Technology</option>
+                                        <option value="Travel">✈️ Travel</option>
+                                        <option value="Food">🍕 Food</option>
+                                        <option value="Lifestyle">🌟 Lifestyle</option>
+                                        <option value="Business">💼 Business</option>
+                                        <option value="Health">🏥 Health</option>
+                                        <option value="Education">🎓 Education</option>
+                                        <option value="Entertainment">🎬 Entertainment</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="blogContent">📄 Blog Content</label>
+                                <textarea id="blogContent" placeholder="Write your amazing blog content here..."
+                                    rows="10" required></textarea>
+                                <div class="word-count" id="wordCount">0 words</div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="blogTags">🏷️ Tags (comma separated)</label>
+                                    <input type="text" id="blogTags" placeholder="web, design, css, html">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="blogStatus">📊 Status</label>
+                                    <select id="blogStatus" required>
+                                        <option value="draft">📝 Draft</option>
+                                        <option value="published">🌐 Published</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" onclick="saveDraft()" class="btn btn-secondary">💾 Save
+                                    Draft</button>
+                                <button type="submit" class="btn btn-primary">🚀 Publish Blog</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Drafts Section -->
+                <section class="drafts-section" id="draftsSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>📝 Your Drafts</h2>
+                        <button onclick="hideSections(); showDashboard(window.currentUser)" class="btn-secondary"
+                            style="padding: 0.5rem 1rem; border-radius: 8px; border: 2px solid #667eea; background: transparent; color: #667eea; cursor: pointer;">Back
+                            to Dashboard</button>
+                    </div>
+
+                    <div class="blogs-grid" id="draftsGrid">
+                        <!-- Drafts will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section class="analytics-section" id="analyticsSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>📊 Analytics Dashboard</h2>
+                        <button onclick="hideSections(); showDashboard(window.currentUser)" class="btn-secondary"
+                            style="padding: 0.5rem 1rem; border-radius: 8px; border: 2px solid #667eea; background: transparent; color: #667eea; cursor: pointer;">Back
+                            to Dashboard</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>🔔 Notifications</h3>
+                        <div class="notification-settings">
+                            <label class="switch-container">
+                                <input type="checkbox" checked>
+                                <span class="switch"></span>
+                                Email notifications for new comments
+                            </label>
+                            <label class="switch-container">
+                                <input type="checkbox" checked>
+                                <span class="switch"></span>
+                                Weekly analytics summary
+                            </label>
+                            <label class="switch-container">
+                                <input type="checkbox">
+                                <span class="switch"></span>
+                                Marketing emails
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>⚠️ Danger Zone</h3>
+                        <div
+                            style="padding: 1rem; background: #fee; border: 2px solid #fcc; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="color: #d00; margin: 0 0 0.5rem 0;">🚨 Delete Account</h4>
+                            <p style="margin: 0; color: #666; font-size: 0.9rem;">
+                                Once you delete your account, there is no going back. This will permanently delete your
+                                account, all your blogs, and all associated data.
+                            </p>
+                        </div>
+                        <button onclick="showAccountStats()" class="btn btn-secondary"
+                            style="width: 100%; margin-bottom: 1rem;">
+                            📊 View Account Statistics
+                        </button>
+                        <button onclick="confirmDeleteAccount()" class="btn"
+                            style="background: #e74c3c; color: white; width: 100%;">
+                            🗑️ Delete My Account Permanently
+                        </button>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>📈 Monthly Views</h3>
+                            <div class="chart-placeholder">
+                                <div
+                                    style="height: 200px; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                                    📊 Chart will be here
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-card">
+                            <h3>🏆 Top Performing Blogs</h3>
+                            <div class="top-blogs-list">
+                                <div class="blog-item">
+                                    <span class="blog-rank">1</span>
+                                    <span class="blog-name">Getting Started with Web Development</span>
+                                    <span class="blog-views">1,234 views</span>
+                                </div>
+                                <div class="blog-item">
+                                    <span class="blog-rank">2</span>
+                                    <span class="blog-name">CSS Tips and Tricks</span>
+                                    <span class="blog-views">987 views</span>
+                                </div>
+                                <div class="blog-item">
+                                    <span class="blog-rank">3</span>
+                                    <span class="blog-name">JavaScript Best Practices</span>
+                                    <span class="blog-views">756 views</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section class="settings-section" id="settingsSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>⚙️ Settings</h2>
+                        <button onclick="hideSections(); showDashboard(window.currentUser)" class="btn-secondary"
+                            style="padding: 0.5rem 1rem; border-radius: 8px; border: 2px solid #667eea; background: transparent; color: #667eea; cursor: pointer;">Back
+                            to Dashboard</button>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>👤 Profile Settings</h3>
+                            <form onsubmit="updateProfile(event)">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profileName" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" value="" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Bio</label>
+                                    <textarea id="profileBio" placeholder="Tell us about yourself..."
+                                        rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>🎨 Theme Settings</h3>
+                            <div class="theme-options">
+                                <div class="theme-option" onclick="changeTheme('light')">
+                                    <div class="theme-preview light-theme"></div>
+                                    <span>☀️ Light Theme</span>
+                                </div>
+                                <div class="theme-option" onclick="changeTheme('dark')">
+                                    <div class="theme-preview dark-theme"></div>
+                                    <span>🌙 Dark Theme</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-card">
+                            <h3>🔔 Notifications</h3>
+                            <div class="notification-settings">
+                                <label class="switch-container">
+                                    <input type="checkbox" checked>
+                                    <span class="switch"></span>
+                                    Email notifications for new comments
+                                </label>
+                                <label class="switch-container">
+                                    <input type="checkbox" checked>
+                                    <span class="switch"></span>
+                                    Weekly analytics summary
+                                </label>
+                                <label class="switch-container">
+                                    <input type="checkbox">
+                                    <span class="switch"></span>
+                                    Marketing emails
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo user data with default stats
+        const demoUsers = {
+            'admin@blogsphere.com': {
+                password: 'admin123',
+                name: 'Admin User',
+                role: 'admin',
+                stats: { blogs: 12, views: 2847, likes: 189, published: 8 }
+            },
+            'writer@blogsphere.com': {
+                password: 'writer123',
+                name: 'Creative Writer',
+                role: 'writer',
+                stats: { blogs: 8, views: 1543, likes: 92, published: 6 }
+            },
+            'user@blogsphere.com': {
+                password: 'user123',
+                name: 'Blog Reader',
+                role: 'user',
+                stats: { blogs: 3, views: 456, likes: 23, published: 2 }
+            }
+        };
+
+        // Registered users (stored in memory for demo)
+        let registeredUsers = { ...demoUsers };
+
+        // Blog management
+        let userBlogs = {};
+
+        // Counter animation function
+        function animateCounter(element, start, end, duration = 2000, isViews = false) {
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    current = end;
+                    clearInterval(timer);
+                }
+
+                // Add counting animation class
+                element.classList.add('counting');
+                setTimeout(() => element.classList.remove('counting'), 100);
+
+                // Format numbers appropriately
+                if (isViews && current > 999) {
+                    element.textContent = Math.floor(current).toLocaleString();
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+
+        function quickLogin(email, password) {
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = password;
+
+            // Auto submit with a slight delay for visual effect
+            setTimeout(() => {
+                const form = document.querySelector('#loginForm form');
+                const event = new Event('submit');
+                form.dispatchEvent(event);
+            }, 100);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+
+            // Clear previous errors
+            errorDiv.style.display = 'none';
+
+            // Validate credentials
+            if (registeredUsers[email] && registeredUsers[email].password === password) {
+                // Store user session
+                const userData = {
+                    email: email,
+                    name: registeredUsers[email].name,
+                    role: registeredUsers[email].role,
+                    stats: registeredUsers[email].stats || { blogs: 0, views: 0, likes: 0, published: 0 },
+                    loginTime: new Date().toISOString()
+                };
+
+                // Show loading screen
+                showLoadingScreen();
+
+                // Show dashboard after loading
+                setTimeout(() => {
+                    showDashboard(userData);
+                }, 1500);
+            } else {
+                errorDiv.textContent = 'Invalid email or password. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function showLoadingScreen() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardLoading').style.display = 'flex';
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const errorDiv = document.getElementById('signupError');
+            const successDiv = document.getElementById('signupSuccess');
+
+            // Clear previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            // Check if user already exists
+            if (registeredUsers[email]) {
+                errorDiv.textContent = 'Account with this email already exists. Please login instead.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Validate password strength
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters long.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Register new user
+            registeredUsers[email] = {
+                password: password,
+                name: name,
+                role: 'user',
+                stats: { blogs: 0, views: 0, likes: 0, published: 0 }
+            };
+
+            // Show success message
+            successDiv.textContent = 'Account created successfully! You can now login.';
+            successDiv.style.display = 'block';
+
+            // Clear form
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+
+            // Auto switch to login after 2 seconds
+            setTimeout(() => {
+                showLogin();
+                document.getElementById('loginEmail').value = email;
+            }, 2000);
+        }
+
+        function showDashboard(userData) {
+            // Hide loading screen
+            document.getElementById('dashboardLoading').style.display = 'none';
+
+            // Show dashboard page
+            document.getElementById('dashboardPage').style.display = 'block';
+
+            // Update username
+            document.getElementById('dashboardUsername').textContent = userData.name;
+
+            // Store current user
+            window.currentUser = userData;
+
+            // Trigger stat card animations
+            setTimeout(() => {
+                const statCards = document.querySelectorAll('.stat-card');
+                statCards.forEach(card => card.classList.add('animate'));
+            }, 300);
+
+            // Animate counters with user's actual stats
+            setTimeout(() => {
+                animateCounter(document.getElementById('totalBlogsCounter'), 0, userData.stats.blogs, 1500);
+                animateCounter(document.getElementById('totalViewsCounter'), 0, userData.stats.views, 2000, true);
+                animateCounter(document.getElementById('totalLikesCounter'), 0, userData.stats.likes, 1800);
+                animateCounter(document.getElementById('publishedBlogsCounter'), 0, userData.stats.published, 1600);
+            }, 800);
+
+            // Update user blogs if they exist
+            updateStats();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Hide dashboard
+                document.getElementById('dashboardPage').style.display = 'none';
+
+                // Show login page
+                document.getElementById('loginPage').style.display = 'block';
+
+                // Clear forms
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+
+                // Reset counters
+                document.getElementById('totalBlogsCounter').textContent = '0';
+                document.getElementById('totalViewsCounter').textContent = '0';
+                document.getElementById('totalLikesCounter').textContent = '0';
+                document.getElementById('publishedBlogsCounter').textContent = '0';
+
+                // Remove animation classes
+                const statCards = document.querySelectorAll('.stat-card');
+                statCards.forEach(card => card.classList.remove('animate'));
+
+                // Clear current user
+                window.currentUser = null;
+            }
+        }
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add focus effects to inputs
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function () {
+                    this.parentElement.style.transform = 'scale(1.02)';
+                });
+
+                input.addEventListener('blur', function () {
+                    this.parentElement.style.transform = 'scale(1)';
+                });
+            });
+
+            // Word count for blog content
+            const blogContent = document.getElementById('blogContent');
+            if (blogContent) {
+                blogContent.addEventListener('input', updateWordCount);
+            }
+        });
+
+        function showCreateBlog() {
+            hideSections();
+            document.getElementById('createBlogSection').style.display = 'block';
+
+            // Clear form
+            document.getElementById('blogForm').reset();
+            updateWordCount();
+        }
+
+        function showDrafts() {
+            hideSections();
+            document.getElementById('draftsSection').style.display = 'block';
+            loadDrafts();
+        }
+
+        function showAnalytics() {
+            hideSections();
+            document.getElementById('analyticsSection').style.display = 'block';
+        }
+
+        function showSettings() {
+            hideSections();
+            document.getElementById('settingsSection').style.display = 'block';
+            loadUserSettings();
+        }
+
+        function hideSections() {
+            const sections = ['createBlogSection', 'draftsSection', 'analyticsSection', 'settingsSection'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) element.style.display = 'none';
+            });
+        }
+
+        function updateWordCount() {
+            const content = document.getElementById('blogContent') ? document.getElementById('blogContent').value : '';
+            const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+            const wordCountElement = document.getElementById('wordCount');
+            if (wordCountElement) {
+                wordCountElement.textContent = words + ' words';
+            }
+        }
+
+        function saveBlog(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('blogTitle').value;
+            const category = document.getElementById('blogCategory').value;
+            const content = document.getElementById('blogContent').value;
+            const tags = document.getElementById('blogTags').value;
+            const status = document.getElementById('blogStatus').value;
+
+            const blog = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                content: content,
+                tags: tags.split(',').map(tag => tag.trim()),
+                status: status,
+                author: window.currentUser.name,
+                createdAt: new Date().toISOString(),
+                views: Math.floor(Math.random() * 100),
+                likes: Math.floor(Math.random() * 20)
+            };
+
+            // Store blog
+            if (!userBlogs[window.currentUser.email]) {
+                userBlogs[window.currentUser.email] = [];
+            }
+            userBlogs[window.currentUser.email].push(blog);
+
+            // Show success message
+            alert(`Blog "${title}" has been ${status === 'published' ? 'published' : 'saved as draft'} successfully!`);
+
+            // Clear form and go back
+            document.getElementById('blogForm').reset();
+            hideSections();
+            showDashboard(window.currentUser);
+            updateStats();
+        }
+
+        function saveDraft() {
+            document.getElementById('blogStatus').value = 'draft';
+            const form = document.getElementById('blogForm');
+            const event = new Event('submit');
+            form.dispatchEvent(event);
+        }
+
+        function loadDrafts() {
+            const draftsGrid = document.getElementById('draftsGrid');
+            const userBlogsList = userBlogs[window.currentUser.email] || [];
+            const drafts = userBlogsList.filter(blog => blog.status === 'draft');
+
+            if (drafts.length === 0) {
+                draftsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <h3>No Drafts Yet</h3>
+                        <p>Start writing your first blog post!</p>
+                        <button onclick="showCreateBlog()" class="btn btn-primary" style="margin-top: 1rem;">Create New Blog</button>
+                    </div>
+                `;
+                return;
+            }
+
+            draftsGrid.innerHTML = drafts.map(blog => `
+                <div class="blog-card">
+                    <h4>${blog.title}</h4>
+                    <div class="blog-meta">
+                        📅 ${new Date(blog.createdAt).toLocaleDateString()}
+                        • 🏷️ ${blog.category}
+                        • 📝 ${blog.content.split(' ').length} words
+                    </div>
+                    <p>${blog.content.substring(0, 100)}...</p>
+                    <div class="blog-actions">
+                        <button onclick="editBlog(${blog.id})" style="background: #667eea; color: white;">✏️ Edit</button>
+                        <button onclick="publishBlog(${blog.id})" style="background: #27ae60; color: white;">🌐 Publish</button>
+                        <button onclick="deleteBlog(${blog.id})" style="background: #e74c3c; color: white;">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function editBlog(blogId) {
+            const userBlogsList = userBlogs[window.currentUser.email] || [];
+            const blog = userBlogsList.find(b => b.id === blogId);
+
+            if (blog) {
+                // Fill form with blog data
+                document.getElementById('blogTitle').value = blog.title;
+                document.getElementById('blogCategory').value = blog.category;
+                document.getElementById('blogContent').value = blog.content;
+                document.getElementById('blogTags').value = blog.tags.join(', ');
+                document.getElementById('blogStatus').value = blog.status;
+
+                // Show create form
+                showCreateBlog();
+
+                // Remove old blog (will be replaced when saved)
+                const index = userBlogsList.findIndex(b => b.id === blogId);
+                userBlogsList.splice(index, 1);
+
+                updateWordCount();
+            }
+        }
+
+        function publishBlog(blogId) {
+            const userBlogsList = userBlogs[window.currentUser.email] || [];
+            const blog = userBlogsList.find(b => b.id === blogId);
+
+            if (blog) {
+                blog.status = 'published';
+                blog.publishedAt = new Date().toISOString();
+                alert(`Blog "${blog.title}" has been published successfully!`);
+                loadDrafts();
+                updateStats();
+            }
+        }
+
+        function deleteBlog(blogId) {
+            if (confirm('Are you sure you want to delete this blog? This action cannot be undone.')) {
+                const userBlogsList = userBlogs[window.currentUser.email] || [];
+                const index = userBlogsList.findIndex(b => b.id === blogId);
+
+                if (index !== -1) {
+                    const blog = userBlogsList[index];
+                    userBlogsList.splice(index, 1);
+                    alert(`Blog "${blog.title}" has been deleted.`);
+                    loadDrafts();
+                    updateStats();
+                }
+            }
+        }
+
+        function updateStats() {
+            if (!window.currentUser) return;
+
+            const userBlogsList = userBlogs[window.currentUser.email] || [];
+            const totalBlogs = userBlogsList.length;
+            const publishedBlogs = userBlogsList.filter(blog => blog.status === 'published').length;
+            const totalViews = userBlogsList.reduce((sum, blog) => sum + blog.views, 0) + window.currentUser.stats.views;
+            const totalLikes = userBlogsList.reduce((sum, blog) => sum + blog.likes, 0) + window.currentUser.stats.likes;
+
+            // Update current user stats
+            const currentStats = {
+                blogs: totalBlogs + window.currentUser.stats.blogs,
+                views: totalViews,
+                likes: totalLikes,
+                published: publishedBlogs + window.currentUser.stats.published
+            };
+
+            // Animate to new values
+            animateCounter(document.getElementById('totalBlogsCounter'),
+                parseInt(document.getElementById('totalBlogsCounter').textContent) || 0,
+                currentStats.blogs, 1000);
+
+            animateCounter(document.getElementById('totalViewsCounter'),
+                parseInt(document.getElementById('totalViewsCounter').textContent.replace(/,/g, '')) || 0,
+                currentStats.views, 1200, true);
+
+            animateCounter(document.getElementById('totalLikesCounter'),
+                parseInt(document.getElementById('totalLikesCounter').textContent) || 0,
+                currentStats.likes, 1100);
+
+            animateCounter(document.getElementById('publishedBlogsCounter'),
+                parseInt(document.getElementById('publishedBlogsCounter').textContent) || 0,
+                currentStats.published, 1000);
+        }
+
+        function loadUserSettings() {
+            if (!window.currentUser) return;
+
+            const user = window.currentUser;
+            document.getElementById('profileName').value = user.name;
+            document.getElementById('profileEmail').value = user.email;
+            document.getElementById('profileBio').value = user.bio || '';
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('profileName').value;
+            const bio = document.getElementById('profileBio').value;
+
+            // Update current user
+            window.currentUser.name = name;
+            window.currentUser.bio = bio;
+
+            // Update in registered users
+            registeredUsers[window.currentUser.email].name = name;
+            registeredUsers[window.currentUser.email].bio = bio;
+
+            // Update dashboard username
+            document.getElementById('dashboardUsername').textContent = name;
+
+            alert('Profile updated successfully!');
+        }
+
+        function changeTheme(theme) {
+            if (theme === 'dark') {
+                document.body.style.background = '#2c3e50';
+                document.body.style.color = '#ecf0f1';
+                alert('Dark theme applied! (This is a demo)');
+            } else {
+                document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                document.body.style.color = '#333';
+                alert('Light theme applied! (This is a demo)');
+            }
+        }
+    </script>
+</body>
+
+</html>
